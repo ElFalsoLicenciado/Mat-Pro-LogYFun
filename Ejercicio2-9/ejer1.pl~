@@ -1,0 +1,63 @@
+%    • Pedro padece gripe.
+%    • Pedro padece hepatitis
+%    • Juan padece hepatitis
+%    • María padece gripe
+%    • Carlos padece intoxicacion
+%    • La fiebre es síntoma de gripe
+%    • El cansancio es síntoma de hepatitis
+%    • La diarrea es síntoma de intoxicacion
+%    • El cansancio es síntoma de gripe
+%    • La aspirina suprime la fiebre
+%    • El Lomotil suprime la diarrea
+
+% • Un fármaco alivia una enfermedad si la enfermedad tiene un síntoma que
+%   sea suprimido por el fármaco.
+% • Una persona debería tomar un fármaco si padece una enfermedad que sea
+%   aliviada por el fármaco.
+
+% ENFERMEDAES
+
+enfermedad(gripe).
+enfermedad(hepatitis).
+enfermedad(intoxicacion).
+
+% SINTOMAS
+
+sintomade(fiebre, gripe).
+sintomade(cansancio, gripe).
+
+sintomade(cansancio, hepatitis).
+
+sintomade(diarrea, intoxicacion).
+
+% MEDICAMENTOS
+
+medicamento(aspirina).
+medicamento(lomotil).
+
+% QUE ALIVIA QUE
+
+tomarpara(aspirina, fiebre).
+
+tomarpara(lomotil, diarrea).
+
+% QUIEN PADECE QUE
+
+padecede(pedro, gripe).
+padecede(pedro, hepatitis).
+
+padecede(juan, hepatitis).
+
+padecede(maria, gripe).
+
+padecede(carlos, intoxicacion).
+
+% REGLA: Un fármaco (X) alivia una enfermedad (Y) si la enfermedad tiene un síntoma (Z) que sea suprimido por el fármaco.
+
+alivia(X,Y):- sintomade(Z,Y), tomarpara(X,Y).
+
+% REGLA: Una persona (X) debería tomar un fármaco (Y) si padece una enfermedad (Z) que sea aliviada por el fármaco.
+
+puedetomar(X,Y):- padece(X,Z), alivia(Y,Z).
+
+% 1) ¿Podemos conocer qué dolencia tiene Pedro? ¿Y María?
