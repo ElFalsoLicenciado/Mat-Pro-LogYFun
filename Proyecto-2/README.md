@@ -24,3 +24,7 @@ Akinator te va realizando preguntas, en base a la respuesta se muestran diferent
 | 0         | 0            | 1       | 1         | 1             | —               | SU-152          |
 | 0         | 0            | 0       | 1         | —             | —               | Churchill       |
 | 0         | 1            | —       | —         | 1             | —               | M10             |
+
+## Arbol de decisiones
+
+![](../arbol%20de%20decisiones.svg)

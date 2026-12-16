@@ -1,1 +1,6 @@
-# Sistema experto para diagnosticar y tratar Acido urico y Cancer de piel
+# Sabelotodo con ELIZA
+
+## Arbol genealogico
+
+![](../arbol%20genealogico.svg)
+

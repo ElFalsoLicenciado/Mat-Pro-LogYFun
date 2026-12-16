@@ -20,7 +20,7 @@ eliza(Input) :-
 	readln(Input1),
 	eliza(Input1), !.
 
-template([hola, mi, nombre, es, s(_), '.'], ['Hola', 0, 'Como', estas, tu, '?'], [4]).
+template([hola, mi, nombre, es, s(_), '.'], ['Hola', 0, 'como', estas, tu, '?'], [4]).
 template([buendia, mi, nombre, es, s(_), '.'], ['buen dia', 'Como', estas, tu, 0, '?'], [4]).
 
 template([hola, ',', mi, nombre, es, s(_), '.'], ['Hola', 0, 'Como', estas, tu, '?'], [5]).
@@ -30,13 +30,13 @@ template([hola, _], ['Hola', 'como', estas, tu, '?'], []).
 template([buendia, _], ['Buendia', 'Como', estas, tu, '?'], []).
 
 template([hola, s(_), yo, soy, s(_),'.'], [hola , 0, yo, soy , 1, '?'], [1, 4]).
-template([yo, s(_), tu, '.'], [why, do, you, 0, me ,'?'], [1]).
-template([yo, soy, s(_),'.'], [porque, eres, tu, 0, '?'], [2]).
+template([yo, 'te' ,s(_), '.'], [why, do, you, 0, me ,'?'], [1]).
+template([yo, soy, s(_),'.'], [porque, eres, 0, '?'], [2]).
 
 template([te, gustan, las, s(_), _], [flagLike], [3]).
 template([te, gustan, los, s(_), _], [flagLike], [3]).
 
-template([tu, eres, s(_), _], [flagDo], [2]).
+template([te, gusta, s(_), _], [flagDo], [2]).
 template([que, eres, tu, s(_)], [flagIs], [2]).
 template([eres, s(_), '?'], [flagIs], [1]).
 
@@ -110,7 +110,7 @@ template([creo, que, tengo, s(_)], [flagDiag], []).
 
 template([que, sintomas, conoces], [flagLista], []).
 template([que, enfermedades, s(_)], ['Puedo', orientarte, sobre, 'cáncer de piel', y, 'ácido úrico alto', y, hablarte, de, mi, familia, '.'], []).
-template([ayuda], ['Ejemplos: quienes son los hermanos de luis / quien es la madre de maria / quienes son los abuelos de carlos / quienes son los tios de luis / quienes son los sobrinos de pedro / que mascotas tiene luis / de quien es firulais / que sintomas tiene el cancer de piel / cuales son las causas del acido urico / como se trata el acido urico / tengo un lunar que sangra y me pica / que sintomas conoces. Familia: jose carmen ricardo lucia pedro ana miguel rosa elena sandra raul luis maria carlos diego sofia andres. Mascotas: firulais bola michi nemo rocky pelusa piolin'], []).
+template([ayuda], ['Ejemplos: quienes son los hermanos de luis / quien es la madre de maria / quien es el padre de juan / quienes son los abuelos de carlos / quienes son los tios de luis / quienes son los sobrinos de pedro / que mascotas tiene luis / de quien es firulais / que sintomas tiene el cancer de piel / cuales son las causas del acido urico / como se trata el acido urico / tengo un lunar que sangra y me pica / que sintomas conoces. Familia: jose carmen ricardo lucia pedro ana miguel rosa elena sandra raul luis maria carlos diego sofia andres. Mascotas: firulais bola michi nemo rocky pelusa piolin'], []).
 
 template([que], [so, jsjsjsjasdasdas, mamaste], []).
 template([hey, just, wondering, you, got, your, photos, printed], [bogos,binted], []).
@@ -120,29 +120,32 @@ template([arremangala], [arrepujala], []).
 
 template(_, ['Please', explain, a, little, more, '.'], []). 
 
-elizaLikes(X, R):- likes(X), R = ['Yeah', i, like, X].
-elizaLikes(X, R):- \+likes(X), R = ['Nope', i, do, not, like, X].
-likes(apples).
-likes(ponies).
-likes(zombies).
+elizaLikes(X, R):- likes(X), R = ['Si', 'me', 'gustan', 'l@s' ,X].
+elizaLikes(X, R):- \+likes(X), R = ['No', 'me', 'gustan', 'l@s', X].
 likes(manzanas).
+likes(ponis).
+likes(zombies).
+likes(tamales).
+likes(maruchan).
 likes(computadoras).
-like(carros).
+likes(trocas).
 
-elizaDoes(X, R):- does(X), R = ['Yes', i, X, and, i, love, it].
-elizaDoes(X, R):- \+does(X), R = ['No', i, do, not, X ,'.', it, is, too, hard, for, me].
-does(study).
-does(cook).
-does(work).
+elizaDoes(X, R):- does(X), R = ['Si', 'yo', X, 'y', 'me', 'encanta'].
+elizaDoes(X, R):- \+does(X), R = ['No', 'yo', 'no', 'soy', X ,'.', 'es', 'bien', 'dificil'].
+does(estudiar).
+does(cocinar).
+does(chambear).
+does(follar).
+does(chupar).
 
-elizaIs(X, R):- is0(X), R = ['Yes', yo, soy, X].
-elizaIs(X, R):- \+is0(X), R = ['No', i, am, not, X].
-is0(dumb).
-is0(weird).
-is0(nice).
-is0(fine).
-is0(happy).
-is0(redundant).
+elizaIs(X, R):- is0(X), R = ['Si', yo, soy, X].
+elizaIs(X, R):- \+is0(X), R = ['No', 'yo', 'no', 'soy', X].
+is0(boba).
+is0(rara).
+is0(buena).
+is0(genial).
+is0(feliz).
+is0(ambigua).
 
 hombre(jose).
 hombre(ricardo).
@@ -251,11 +254,11 @@ elizaFamilia(Rel, P, R):- persona(P),
 
 respuestafamilia([], T, _, P, R):-
 	append(T, [de, P], T1),
-	R = ['No', tengo, registrados|T1].
+	R = ['No', tengo, registrado(s)|T1].
 respuestafamilia([X|Xs], T, V, P, R):-
 	coma([X|Xs], Lc),
 	append(T, [de, P, V|Lc], T1),
-	R = ['Segun', mi, arbol, ','|T1].
+	R = ['Segun', 'mis', 'informantes', ','|T1].
 
 elizaMascotas(P, R):- \+ persona(P),
 	R = ['No', conozco, a, P, en, mi, familia, '.'].
